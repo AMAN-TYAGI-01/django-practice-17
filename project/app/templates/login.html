@@ -1,0 +1,19 @@
+{% extends 'home.html' %}
+{% block content %}
+<h1>welcome to login page</h1>
+{{msg2}}
+{{pswmsg}}
+{{pswmsg1}}
+{{msg9}}
+{{msg10}}
+<form action="{% url 'login' %}" method="post">
+    {% csrf_token %}
+    <label for="email">EMAIL:</label>
+    <input type="email" name="email" id="email" required>
+
+    <label for="password">PASSWORD:</label>
+    <input type="password" id="password" name="password" required>
+
+    <input type="submit">
+</form>
+{% endblock %}

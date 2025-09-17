@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+{% if userdata %}
+    <a href="{% url 'home1' userdata.id %}">HOME</a>
+    <a href="{% url 'home' %}">LOGOUT</a>
+    <a href="{% url 'dashboard' userdata.id %}">DASHBOARD</a>
+    <a href="{% url 'showall' userdata.id %}">SHOWALL</a>
+
+{% else %}
+    <a href="{% url 'home' %}">HOME</a>
+    <a href="{% url 'registration' %}">REGISTRATION</a>
+    <a href="{% url 'login' %}">LOGIN</a>
+
+{% endif %}   
+    {% block content %}
+<h1>welcome to home page</h1>
+    {% endblock %}
+</body>
+</html>
